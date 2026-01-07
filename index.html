@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rose Jeux - Maison de Révision Féminine</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #e91e63;
+            --primary-light: #f48fb1;
+            --primary-dark: #c2185b;
+            --secondary-color: #fce4ec;
+            --dark-color: #333;
+            --light-color: #fff;
+            --gray-color: #f5f5f5;
+            --text-color: #555;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--secondary-color);
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            color: var(--primary-dark);
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            text-align: center;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background: var(--primary-light);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: var(--light-color);
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Header */
+        header {
+            background: var(--light-color);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(rgba(252, 228, 236, 0.9), rgba(252, 228, 236, 0.9)), url('https://images.unsplash.com/photo-1544717305-2782549b5136?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            color: var(--dark-color);
+        }
+
+        .hero h1 {
+            margin-bottom: 20px;
+            font-size: 3.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        /* Features */
+        .features {
+            padding: 80px 0;
+            background: var(--light-color);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--gray-color);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        /* Menu avec Photos */
+        .menu {
+            padding: 80px 0;
+            background: var(--secondary-color);
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--light-color);
+            color: var(--dark-color);
+            border: none;
+            padding: 12px 24px;
+            margin: 0 5px 10px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--primary-color);
+            color: var(--light-color);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background: var(--light-color);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .menu-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .menu-content {
+            padding: 20px;
+        }
+
+        .menu-content h4 {
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .menu-content p {
+            font-size: 0.95rem;
+            color: var(--text-color);
+            margin-bottom: 15px;
+        }
+
+        .price {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .add-to-cart {
+            background: var(--primary-light);
+            color: var(--light-color);
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .add-to-cart:hover {
+            background: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        /* Reservation */
+        .reservation {
+            padding: 80px 0;
+            background: var(--light-color);
+        }
+
+        .reservation-form {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--gray-color);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .hours-info {
+            background: var(--primary-light);
+            color: var(--light-color);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        /* Panier flottant */
+        .cart-sidebar {
+            position: fixed;
+            top: 100px;
+            right: -350px;
+            width: 320px;
+            height: auto;
+            max-height: 70vh;
+            background: var(--light-color);
+            box-shadow: var(--shadow);
+            border-radius: 10px 0 0 10px;
+            padding: 20px;
+            z-index: 999;
+            transition: var(--transition);
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-toggle {
+            position: fixed;
+            top: 120px;
+            right: 0;
+            background: var(--primary-color);
+            color: var(--light-color);
+            padding: 12px 15px;
+            border-radius: 5px 0 0 5px;
+            cursor: pointer;
+            z-index: 998;
+            box-shadow: var(--shadow);
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-header h3 {
+            color: var(--primary-dark);
+            margin: 0;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+
+        .cart-items {
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .cart-item-name {
+            font-weight: 500;
+        }
+
+        .cart-item-price {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .remove-item {
+            background: none;
+            border: none;
+            color: #ff6b6b;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .cart-total {
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            padding-top: 15px;
+            border-top: 2px solid var(--primary-light);
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-color);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: var(--light-color);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--light-color);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .footer-links a {
+            color: var(--light-color);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--light-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            .hero { padding: 150px 0 80px; }
+            .hero h1 { font-size: 2.8rem; }
+            .cart-sidebar {
+                width: 280px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--light-color);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: var(--shadow);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+                border-radius: 0;
+                max-height: 80vh;
+            }
+            
+            .cart-toggle {
+                top: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-rose"></i>
+                    Rose Jeux
+                </div>
+                
+                <ul class="nav-links">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#reservation">Réservation</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                
+                <div class="mobile-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Panier flottant -->
+    <div class="cart-toggle" id="cartToggle">
+        <i class="fas fa-shopping-cart"></i> <span id="cartCount">0</span>
+    </div>
+    
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Votre Commande</h3>
+            <button class="close-cart" id="closeCart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">Votre panier est vide</div>
+        </div>
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotal">0.00€</span>
+        </div>
+        <button class="btn" style="width: 100%; margin-top: 15px;" id="checkoutBtn">Commander</button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="container">
+            <h1>Rose Jeux</h1>
+            <h2>Maison de Révision 100% Féminine</h2>
+            <p>Un espace exclusivement réservé aux femmes pour étudier, travailler et se ressourcer dans un environnement calme et confortable. Notre salle est équipée de tout ce dont vous avez besoin pour une journée productive.</p>
+            <a href="#reservation" class="btn">Réserver Maintenant</a>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <h2>Nos Installations</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Espace Étude</h3>
+                    <p>Des bureaux spacieux avec éclairage optimal, prises électriques et connexion Wi-Fi haut débit pour un travail efficace.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-pray"></i>
+                    </div>
+                    <h3>Coin Prière & Coran</h3>
+                    <p>Un espace dédié à la prière, calme et respectueux, équipé de tapis et de Corans pour votre sérénité spirituelle.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-coffee"></i>
+                    </div>
+                    <h3>Service de Snacks</h3>
+                    <p>Une variété de boissons chaudes et froides, ainsi que des cookies et pâtisseries pour vos pauses gourmandes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu avec Photos -->
+    <section class="menu" id="menu">
+        <div class="container">
+            <h2>Notre Menu</h2>
+            
+            <div class="menu-tabs">
+                <button class="tab-btn active" data-tab="cookies">Cookies & Pâtisseries</button>
+                <button class="tab-btn" data-tab="drinks">Boissons</button>
+                <button class="tab-btn" data-tab="combo">Combos Étude</button>
+            </div>
+            
+            <!-- Cookies -->
+            <div class="tab-content active" id="cookies">
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Cookie Chocolat Noir" class="menu-img">
+                        <div class="menu-content">
+                            <h4>Cookie Chocolat Noir</h4>
+                            <p>Cookie fondant au chocolat noir 70% avec éclats de noisettes.</p>
+                            <div class="price">
+                                4.5€
+                                <button class="add-to-cart" data-id="1" data-name="Cookie Chocolat Noir" data-price="4.5">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Cookie Double Chocolat" class="menu-img">
+                        <div class="menu-content">
+                            <h4>Cookie Double Chocolat</h4>
+                            <p>Cookie au beurre avec pépites de chocolat blanc et au lait.</p>
+                            <div class="price">
+                                4.5€
+                                <button class="add-to-cart" data-id="2" data-name="Cookie Double Chocolat" data-price="4.5">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1623334044303-241021148842?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Cookie aux Fruits Secs" class="menu-img">
+                        <div class="menu-content">
+                            <h4>Cookie aux Fruits Secs</h4>
+                            <p>Cookie aux flocons d'avoine, cranberries et noix de pécan.</p>
+                            <div class="price">
+                                4€
+                                <button class="add-to-cart" data-id="3" data-name="Cookie aux Fruits Secs" data-price="4">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1590080874088-8bded2817bcc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Muffin Myrtille" class="menu-img">
+                        <div class="menu-content">
+                            <h4>Muffin Myrtille</h4>
+                            <p>Muffin moelleux aux myrtilles fraîches, parfait pour une pause sucrée.</p>
+                            <div class="price">
+                                5€
+                                <button class="add-to-cart" data-id="4" data-name="Muffin Myrtille" data-price="5">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Boissons -->
+            <div class="tab-content" id="drinks">
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Café Spécialité" class="menu-img">
+                        <div class="menu-content">
+                            <h4>Café Spécialité</h4>
+                            <p>Café Arabica d'origine unique, préparé à la demande.</p>
+                            <div class="price">
+                                3.5€
+                                <button class="add-to-cart" data-id="5" data-name="Café Spécialité" data-price="3.5">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1561047029-3000c68339ca?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Thé Infusions" class="menu-img">
+                        <div class="menu-content">
+                            <h4>Thé & Infusions</h4>
+                            <p>Large choix de thés et infusions (verveine, menthe, camomille).</p>
+                            <div class="price">
+                                3€
+                                <button class="add-to-cart" data-id="6" data-name="Thé & Infusions" data-price="3">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1553530666-ba11d6d1678e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Smoothies Maison" class="menu-img">
+                        <div class="menu-content">
+                            <h4>Smoothie Fruits Rouges</h4>
+                            <p>Smoothie frais aux fruits rouges de saison (fraise, framboise, myrtille).</p>
+                            <div class="price">
+                                5€
+                                <button class="add-to-cart" data-id="7" data-name="Smoothie Fruits Rouges" data-price="5">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Jus Pressés" class="menu-img">
+                        <div class="menu-content">
+                            <h4>Jus d'Orange Pressé</h4>
+                            <p>Jus d'orange fraîchement pressé, riche en vitamines.</p>
+                            <div class="price">
+                                4.5€
+                                <button class="add-to-cart" data-id="8" data-name="Jus d'Orange Pressé" data-price="4.5">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Combos -->
+            <div class="tab-content" id="combo">
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Combo Productivité" class="menu-img">
+                        <div class="menu-content">
+                            <h4>Combo Productivité</h4>
+                            <p>1 café + 2 cookies au chocolat + bouteille d'eau.</p>
+                            <div class="price">
+                                10€
+                                <button class="add-to-cart" data-id="9" data-name="Combo Productivité" data-price="10">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1587654780298-8c6d6b2c0d29?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Combo Zen" class="menu-img">
+                        <div class="menu-content">
+                            <h4>Combo Zen</h4>
+                            <p>1 infusion + 1 cookie fruits secs + 1 fruit frais.</p>
+                            <div class="price">
+                                9€
+                                <button class="add-to-cart" data-id="10" data-name="Combo Zen" data-price="9">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Combo Énergie" class="menu-img">
+                        <div class="menu-content">
+                            <h4>Combo Énergie</h4>
+                            <p>1 smoothie + 1 cookie double chocolat + 1 barre énergétique.</p>
+                            <div class="price">
+                                12€
+                                <button class="add-to-cart" data-id="11" data-name="Combo Énergie" data-price="12">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Combo Journée" class="menu-img">
+                        <div class="menu-content">
+                            <h4>Combo Journée</h4>
+                            <p>Accès journée + 2 boissons au choix + 3 cookies.</p>
+                            <div class="price">
+                                22€
+                                <button class="add-to-cart" data-id="12" data-name="Combo Journée" data-price="22">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation -->
+    <section class="reservation" id="reservation">
+        <div class="container">
+            <h2>Réservation</h2>
+            <div class="reservation-form">
+                <div class="hours-info">
+                    <p><i class="fas fa-clock"></i> Horaires d'ouverture : 10:00 - 18:00 (Lundi à Samedi)</p>
+                    <p><i class="fas fa-pray"></i> Espace prière et lecture du Coran disponible</p>
+                </div>
+                
+                <form id="bookingForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Nom complet</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">Date de réservation</label>
+                            <input type="date" id="date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">Heure d'arrivée</label>
+                            <select id="time" class="form-control" required>
+                                <option value="">Sélectionnez une heure</option>
+                                <option value="10:00">10:00</option>
+                                <option value="11:00">11:00</option>
+                                <option value="12:00">12:00</option>
+                                <option value="13:00">13:00</option>
+                                <option value="14:00">14:00</option>
+                                <option value="15:00">15:00</option>
+                                <option value="16:00">16:00</option>
+                                <option value="17:00">17:00</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="duration">Durée (heures)</label>
+                        <select id="duration" class="form-control" required>
+                            <option value="1">1 heure</option>
+                            <option value="2">2 heures</option>
+                            <option value="3">3 heures</option>
+                            <option value="4">4 heures</option>
+                            <option value="8">Journée complète (8h)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Votre commande du menu (optionnel)</label>
+                        <div id="selectedItems">
+                            <p class="cart-empty">Aucun article sélectionné</p>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="specialRequests">Demandes spéciales</label>
+                        <textarea id="specialRequests" class="form-control" rows="4" placeholder="Précisez si vous avez besoin d'un accès au coin prière, d'un espace calme, ou d'autres demandes..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%;">Réserver Maintenant</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">Rose Jeux</div>
+                    <p>Un espace 100% féminin dédié à l'étude, au travail et au bien-être. Profitez d'un environnement calme et inspirant avec tous les services nécessaires à votre productivité.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3>Liens Rapides</h3>
+                    <div class="footer-links">
+                        <a href="#accueil">Accueil</a>
+                        <a href="#menu">Menu</a>
+                        <a href="#reservation">Réservation</a>
+                        <a href="#contact">Contact</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Rue de l'Étude, Paris 75000</p>
+                    <p><i class="fas fa-phone"></i> +33 1 23 45 67 89</p>
+                    <p><i class="fas fa-envelope"></i> contact@rosejeux.com</p>
+                    <p><i class="fas fa-clock"></i> Lundi à Samedi: 10h00 - 18h00</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Rose Jeux - Maison de Révision Féminine. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        document.querySelector('.mobile-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+            this.querySelector('i').classList.toggle('fa-bars');
+            this.querySelector('i').classList.toggle('fa-times');
+        });
+
+        // Menu Tabs
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.getAttribute('data-tab');
+                
+                // Remove active class from all buttons and contents
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked button and corresponding content
+                btn.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Panier (Cart) System
+        let cart = [];
+        const cartToggle = document.getElementById('cartToggle');
+        const cartSidebar = document.getElementById('cartSidebar');
+        const closeCart = document.getElementById('closeCart');
+        const cartItems = document.getElementById('cartItems');
+        const cartCount = document.getElementById('cartCount');
+        const cartTotal = document.getElementById('cartTotal');
+        const selectedItems = document.getElementById('selectedItems');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+
+        // Ouvrir/fermer le panier
+        cartToggle.addEventListener('click', () => {
+            cartSidebar.classList.add('active');
+            updateCartDisplay();
+        });
+
+        closeCart.addEventListener('click', () => {
+            cartSidebar.classList.remove('active');
+        });
+
+        // Ajouter au panier
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const id = this.getAttribute('data-id');
+                const name = this.getAttribute('data-name');
+                const price = parseFloat(this.getAttribute('data-price'));
+                
+                // Vérifier si l'article est déjà dans le panier
+                const existingItem = cart.find(item => item.id === id);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        id: id,
+                        name: name,
+                        price: price,
+                        quantity: 1
+                    });
+                }
+                
+                updateCartDisplay();
+                showNotification(`${name} ajouté au panier!`);
+                
+                // Ouvrir le panier automatiquement
+                cartSidebar.classList.add('active');
+            });
+        });
+
+        // Mettre à jour l'affichage du panier
+        function updateCartDisplay() {
+            // Mettre à jour le compteur
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Mettre à jour le contenu du panier
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="cart-empty">Votre panier est vide</div>';
+                selectedItems.innerHTML = '<p class="cart-empty">Aucun article sélectionné</p>';
+            } else {
+                let itemsHtml = '';
+                let selectedHtml = '';
+                let total = 0;
+                
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    
+                    itemsHtml += `
+                        <div class="cart-item">
+                            <div class="cart-item-name">${item.name} x${item.quantity}</div>
+                            <div class="cart-item-price">${itemTotal.toFixed(2)}€</div>
+                            <button class="remove-item" data-id="${item.id}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    
+                    selectedHtml += `<p>${item.name} x${item.quantity} - ${itemTotal.toFixed(2)}€</p>`;
+                });
+                
+                cartItems.innerHTML = itemsHtml;
+                selectedItems.innerHTML = selectedHtml;
+                
+                // Ajouter des écouteurs pour les boutons de suppression
+                document.querySelectorAll('.remove-item').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const id = this.getAttribute('data-id');
+                        removeFromCart(id);
+                    });
+                });
+            }
+            
+            // Mettre à jour le total
+            const totalAmount = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            cartTotal.textContent = totalAmount.toFixed(2) + '€';
+        }
+
+        // Supprimer du panier
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartDisplay();
+        }
+
+        // Notification
+        function showNotification(message) {
+            // Créer l'élément de notification
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: var(--primary-color);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 5px;
+                box-shadow: var(--shadow);
+                z-index: 9999;
+                animation: slideIn 0.3s ease;
+            `;
+            
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Supprimer après 3 secondes
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Style pour les animations de notification
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Commande
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert("Votre panier est vide. Ajoutez des articles avant de commander.");
+                return;
+            }
+            
+            let orderSummary = "Récapitulatif de votre commande:\n\n";
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                orderSummary += `${item.name} x${item.quantity} - ${itemTotal.toFixed(2)}€\n`;
+            });
+            
+            orderSummary += `\nTotal: ${total.toFixed(2)}€`;
+            orderSummary += "\n\nVotre commande sera préparée à votre arrivée.";
+            
+            alert(orderSummary);
+            cart = [];
+            updateCartDisplay();
+            cartSidebar.classList.remove('active');
+        });
+
+        // Form Submission
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const duration = document.getElementById('duration').value;
+            const specialRequests = document.getElementById('specialRequests').value;
+            
+            // Create confirmation message
+            let message = `Merci ${name}!\n\nVotre réservation pour le ${date} à ${time} pour ${duration} heure(s) a été enregistrée.`;
+            
+            if (cart.length > 0) {
+                message += "\n\nVotre commande de nourriture/boissons a également été enregistrée et sera préparée à votre arrivée.";
+            }
+            
+            if (specialRequests) {
+                message += `\n\nVos demandes spéciales: ${specialRequests}`;
+            }
+            
+            message += `\n\nUn email de confirmation a été envoyé à ${email}.`;
+            
+            // Show alert
+            alert(message);
+            
+            // Reset form and cart
+            this.reset();
+            cart = [];
+            updateCartDisplay();
+            
+            // Scroll to top
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Set min date for reservation to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').setAttribute('min', today);
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.nav-links').classList.remove('active');
+                document.querySelector('.mobile-toggle i').classList.remove('fa-times');
+                document.querySelector('.mobile-toggle i').classList.add('fa-bars');
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
